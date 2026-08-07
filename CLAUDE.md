@@ -40,11 +40,15 @@ note Claude reads on every session; deep content lives in `skills/`,
 | Skill | Description |
 | ----- | ----------- |
 | `robotics-mentor` | Socratic tutoring across all of robotics (not workspace-specific): Claude asks, the user derives the answer and writes the code |
+| `data-science-mentor` | Visual, example-driven teaching for a Master's in Data Science: reads uploaded course PDFs unit by unit, explains every topic with diagrams and examples, generates memory notes |
 
-**`robotics-mentor` is manual-only — never load it automatically, by topic
+**Both learning skills are manual-only — never load them automatically, by topic
 match, or because a message sounds like a learning question ("explain…", "help
-me understand…", "why does…"). Only a literal `/robotics-mentor` activates it.**
-Once activated it stays on for the session until the user says "just tell me" /
+me understand…", "why does…").**
+- `/robotics-mentor` — Socratic mode; Claude asks, the user derives.
+- `/data-science-mentor` — Explanatory mode; Claude teaches thoroughly with visuals and memory notes.
+
+Once activated, each stays on for the session until the user says "just tell me" /
 "exit mentor". Every other skill in this file auto-matches as usual.
 
 To use a skill, reference its file (e.g.
