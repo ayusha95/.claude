@@ -89,8 +89,30 @@ and timestamp. A Graphify edge is a *lead*, not proof. "Not run" is never "passe
   `## [YYYY-MM-DD] <op> | <target> | <title>`), run
   `python3 -I tools/check_notes.py .`, and rebuild target dashboard as relevant.
   Use `lint_wiki.py` for health (orphans, stale, missing sources, contradictions).
+- Paper/document ingests follow the vault `CLAUDE.md` **Ingest** + **Study notes**
+  rules: auto-pick or create the `raw/library/<topic>/` folder (+ `index.md`
+  subsection), study note from `templates/study-note.md` with embedded Excalidraw
+  PNG, inline mermaid flowcharts and a computed figure from
+  `tools/library_figures.py`; the source note links only the study note.
 - Do NOT commit/push, modify unrelated source, retrain expensive policies, download
   huge artifacts, or delete anything without explicit user approval.
+
+### End-of-task commit/push prompt (mandatory)
+
+When the task is complete and it changed the vault (notes, `raw/`, `index.md`,
+`log.md`, templates, tools), and only after the gates pass, ask the user **one**
+yes/no question as the last step — use `AskUserQuestion` where available
+(Claude Code), otherwise a plain chat question:
+
+> "Vault knowledge was updated (<N> files). Commit and push the vault now?" — **Yes** / **No**
+
+- **Yes:** in the vault repo, stage only the files this task changed
+  (`git add <paths>`; never `git add -A` over unrelated user edits), commit with a
+  Conventional Commits message, then `git push` the current branch. Report the
+  commit hash and push result.
+- **No:** leave changes uncommitted; list the changed paths.
+- Never commit or push without this answer. Ask once per task, not per file.
+  If the vault is not a git repo or has no remote, say so instead of asking to push.
 
 ## Safe command routing
 
