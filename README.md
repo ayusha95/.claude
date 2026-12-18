@@ -871,3 +871,11 @@ and reads of `.env` / `~/.ssh`. `git push` prompts.
 
 `settings.local.json` is machine-local and untracked — put personal
 allowances there rather than widening the shared file.
+
+TIP:-
+to push changes into forked repo then command:-
+
+git remote get-url origin :- to check which origin url
+git remote set-url origin "forked url repo link" 
+git fetch
+git push

@@ -99,12 +99,18 @@ rewrite evidence, commands, paths or quoted values in notes.
 | Skill | Description |
 | ----- | ----------- |
 | `robotics-mentor` | Socratic tutoring across all of robotics (not workspace-specific): Claude asks, the user derives the answer; for any implementation request (snippet → plan → architecture, any language) Claude guides one step per turn in chat — exact file/location, snippet, explanation, diagram — and the user types it in and says "next" (Claude never edits files) |
+| `data-science-mentor` | Visual, example-driven teaching for a Master's in Data Science: reads uploaded course PDFs unit by unit, explains every topic with diagrams and examples, generates memory notes |
+| `study-companion` | Turns course notes (PDF) into a gap-free tutoring course: unit split, one topic per turn, coverage ledger, memory notes. Knows the 15-course Data Science degree, exam prep (revision plan, mock exam, cheatsheet), assignment coaching without ghost-writing. **Auto-matches** (not manual-only) |
 
-**`robotics-mentor` is manual-only — never load it automatically, by topic
+**`robotics-mentor` and `data-science-mentor` are manual-only — never load them automatically, by topic
 match, or because a message sounds like a learning question ("explain…", "help
-me understand…", "why does…"). Only a literal `/robotics-mentor` activates it.**
-Once activated it stays on for the session until the user says "just tell me" /
+me understand…", "why does…").**
+- `/robotics-mentor` — Socratic mode; Claude asks, the user derives.
+- `/data-science-mentor` — Explanatory mode; Claude teaches thoroughly with visuals and memory notes.
+
+Once activated, each stays on for the session until the user says "just tell me" /
 "exit mentor". Every other skill in this file auto-matches as usual.
+
 ### Rust
 
 | Skill                         | Description |
